@@ -46,8 +46,9 @@ button:disabled{opacity:.45;cursor:default}
 #note{background:var(--panel);border-bottom:1px solid var(--line);padding-block:12px}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.push{margin-left:auto}
 .month{display:flex;align-items:center;gap:6px}.month button{padding:0;width:44px;background:transparent;border-color:var(--ink)}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(20px,5vw,72px);margin-top:26px}
-.big strong{display:block;font:600 clamp(30px,7.2vw,72px)/1.05 var(--head);letter-spacing:-.02em;white-space:nowrap}
+.mon{padding-block:28px;border-bottom:1px solid var(--line)}.mon h2{font-size:30px}.mon .big{grid-template-columns:1fr 1fr;margin-top:14px}.mon .big strong{font-size:clamp(26px,5vw,40px)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(20px,5vw,72px);margin-top:26px}
+.big strong{display:block;font:600 clamp(30px,4.9vw,62px)/1.05 var(--head);letter-spacing:-.02em;white-space:nowrap}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:32px}
 .three section{padding-inline:clamp(16px,2.6vw,32px);border-left:1px solid var(--line);display:flex;flex-direction:column}
 .three section:first-child{padding-left:0;border:0}.three section:last-child{padding-right:0}
@@ -108,7 +109,7 @@ dialog::backdrop{background:#1c0d16b0}
 #toast button{background:none;border:0;color:inherit;text-decoration:underline;padding:8px 12px}
 @media(max-width:820px){.three{grid-template-columns:1fr;padding-block:8px}.three section,.three section:first-child{padding:22px 0;border:0;border-bottom:1px solid var(--line)}.three section:last-child{border-bottom:0}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{font-size:15px;padding-inline:2px}.cat svg{width:72px}.grid{grid-template-columns:1fr 1fr;gap:24px 12px}
-.top .wrap{padding-block:4px}.top img{height:68px}.top button{padding-inline:12px}.stats{grid-template-columns:1fr}
+.top .wrap{padding-block:4px}.top img{height:68px}.top button{padding-inline:12px}#tot{grid-template-columns:1fr 1fr}#tot div:first-child{grid-column:1/-1}#tot div:first-child strong{font-size:46px}
 .det{grid-template-columns:112px 1fr;gap:14px}.db{padding-inline:16px}.dh{padding-left:16px}.foot{padding-inline:16px}
 dialog{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}}
 </style>
@@ -122,10 +123,11 @@ dialog{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}}
 
 <main id="dash">
 <div class="band"><div class="wrap">
-<div class="row"><h2 class="h" id="mname"></h2><div class="month push"><button data-a="mon" data-v="-1" aria-label="Mes anterior">‹</button><button data-a="mon" data-v="1" aria-label="Mes siguiente" id="mnext">›</button></div></div>
+<h2 class="h">Total hasta hoy</h2><div class="big" id="tot"></div><p class="small" id="ever" style="margin-top:16px"></p></div></div>
+<div class="wrap"><div class="mon"><div class="row"><h2 id="mname"></h2><div class="month push"><button data-a="mon" data-v="-1" aria-label="Mes anterior">‹</button><button data-a="mon" data-v="1" aria-label="Mes siguiente" id="mnext">›</button></div></div>
 <div class="big" id="big"></div></div></div>
 <div class="wrap"><div class="three" id="three"></div>
-<div class="two"><section><h2>Últimos seis meses</h2><div class="key"><span><i style="background:var(--s1)"></i>Ventas</span><span><i style="background:var(--s2)"></i>Ganancias</span></div><div id="six"></div><p id="ever" style="border-top:1px solid var(--line);padding-top:14px"></p></section>
+<div class="two"><section><h2>Últimos seis meses</h2><div class="key"><span><i style="background:var(--s1)"></i>Ventas</span><span><i style="background:var(--s2)"></i>Ganancias</span></div><div id="six"></div></section>
 <section><h2>Ventas del mes</h2><div id="list" style="margin-top:14px"></div></section></div></div>
 </main>
 
@@ -214,13 +216,15 @@ function dash(){
  let c=0,s=0,n=0,np=0;for(const q of live()){const x=I(q.id),k=Math.max(0,x.n);n+=k;c+=k*x.avg;s+=k*N(q.price);if(k&&!(N(q.price)>0))np++}
  const oc=owed('Christian'),ok=owed('Kathy'),acc=[...data.cuenta].sort((a,b)=>N(b.at)-N(a.at))[0];
  const pr=(a,b)=>`<div class="pair"><dt>${a}</dt><dd class="num">${b}</dd></div>`;
- $('three').innerHTML=`<section><h2>CK debe</h2><p class="fig num">${S(Math.max(0,oc)+Math.max(0,ok))}</p><dl>${[['Christian',oc],['Kathy',ok]].map(([w,v])=>pr('A '+w,S(Math.max(0,v)))).join('')}</dl>${took('Christian')||took('Kathy')?`<h3 style="margin:18px 0 8px">Ganancia retirada</h3><dl>${['Christian','Kathy'].map(w=>pr(w,S(took(w)))).join('')}</dl>`:''}<div class="acts"><button data-a="debt" data-v="pago">Registrar pago</button><button data-a="debt" data-v="aporte">Sumar deuda</button><button data-a="debt" data-v="retiro">Retirar ganancia</button></div>${data.deudas.length?'<button class="link small" style="align-self:start" data-a="debts">Ver movimientos</button>':''}</section>
+ $('three').innerHTML=`<section><h2>CK debe</h2><p class="fig num">${S(Math.max(0,oc)+Math.max(0,ok))}</p><dl>${[['Christian',oc],['Kathy',ok]].map(([w,v])=>pr('A '+w,S(Math.max(0,v)))).join('')}</dl><div class="acts"><button data-a="debt" data-v="pago">Registrar pago</button><button data-a="debt" data-v="aporte">Sumar deuda</button><button data-a="debt" data-v="retiro">Retirar ganancia</button></div>${data.deudas.length?'<button class="link small" style="align-self:start" data-a="debts">Ver movimientos</button>':''}</section>
 <section><h2>Stock</h2><p class="fig num">${un(n)}</p><dl>${pr('A precio de costo',S(c))}${pr('Si se vende todo',S(s))}${np?'':pr('Ganancia posible',S(s-c))}</dl>${np?`<p class="small soft" style="margin-top:8px">${np===1?'1 producto en stock no tiene':np+' productos en stock no tienen'} precio y no ${np===1?'suma':'suman'} a la venta.</p>`:''}<div class="acts"><button data-a="tab" data-v="stock">Ver stock</button></div></section>
 <section><h2>En la cuenta hoy</h2><p class="fig num">${acc?S(acc.amount):'Sin saldo'}</p><p class="soft">${acc?'Actualizado el '+new Date(N(acc.at)).toLocaleString('es-PE',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'Escribe cuánto dinero hay en la cuenta. Este monto solo cambia cuando tú lo actualizas.'}</p><div class="acts"><button class="main" data-a="acc">Actualizar saldo</button></div></section>`;
  const ms=[5,4,3,2,1,0].map(i=>{const k=addM(ymd().slice(0,7),-i);return{k,...month(k)}}),mx=Math.max(1,...ms.map(x=>Math.max(x.v,x.g)));
  const bar=(v,col)=>`<span class="bar"><i style="width:${Math.max(0,v)/mx*62}%;background:var(${col})"></i><span class="num">${S(v)}</span></span>`;
  $('six').innerHTML=ms.map(x=>`<button class="mrow" data-a="mset" data-v="${x.k}" aria-pressed="${x.k===ui.m}"><span>${esc(mon(x.k,{month:'short'}).replace('.',''))}</span><span>${bar(x.v,'--s1')}${bar(x.g,'--s2')}</span></button>`).join('');
- const all=month(''),nd=data.ventas.filter(v=>!v.date).length;$('ever').innerHTML=all.u?`<b>Desde el inicio:</b> ${S(all.v)} en ventas y ${S(all.g)} de ganancia.${nd?` Incluye ${nd} ventas sin fecha, que no aparecen en ningún mes.`:''}`:'';
+ const all=month(''),nd=data.ventas.filter(v=>!v.date).length,tk=took('Kathy'),tc=took('Christian');
+ $('tot').innerHTML=`<div>Vendido<strong class="num">${S(all.v)}</strong><p>${un(all.u)}</p></div><div>Ganado<strong class="num">${S(all.g)}</strong><p>${all.v?Math.round(all.g/all.v*100)+'% de lo vendido':'Venta menos costo y gastos'}</p></div><div>Retirado por Kathy<strong class="num">${S(tk)}</strong><p>${tc?`Christian retiró ${S(tc)}`:'Ganancia que ya sacó'}</p></div>`;
+ $('ever').textContent=nd?`Incluye ${nd} ${nd===1?'venta':'ventas'} sin fecha, que no aparecen en ningún mes.`:'';
  const l=[...m.l].sort((a,b)=>String(b.date).localeCompare(a.date)||N(b.at)-N(a.at)),lim=more.sales||30;
  $('list').innerHTML=l.length?l.slice(0,lim).map(v=>`<div class="sale">${pic(prod(v.pid)||{cat:v.cat})}<div><p><b>${esc(v.name)}</b></p><p class="small soft">${day(v.date)}${v.size!=='u'?' · '+(v.size==='?'?'Sin talla':'Talla '+esc(v.size)):''}${N(v.qty)>1?' · '+N(v.qty)+' unidades':''}${v.client?' · '+esc(v.client):''}</p></div><div style="text-align:right"><p class="num"><b>${S(N(v.price)*N(v.qty))}</b></p><p class="small soft num">Gana ${S(gain(v))}</p></div><button class="x" data-a="del" data-c="ventas" data-v="${esc(v.id)}" aria-label="Eliminar venta de ${esc(v.name)}">×</button></div>`).join('')+(l.length>lim?'<button data-a="more" data-v="sales">Mostrar más</button>':''):`<div class="empty">${ART.zm}<div><p>Todavía no hay ventas en este mes.</p><button class="link" data-a="tab" data-v="stock">Registrar una venta desde Stock</button></div></div>`;
 }
@@ -415,6 +419,10 @@ async function boot(s){
 }
 $('bfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=await window.CK.restore(f);toast(n?`Se agregaron ${n} registros`:'Todo lo de esa copia ya estaba en la tienda')}catch(x){toast(x?.code?why(x):'Ese archivo no es una copia de la tienda.')}});
 boot();
+/* GitHub Pages guarda la página unos minutos en el navegador: si hay una versión nueva, se carga sola. */
+(async()=>{try{const get=(f,cache)=>fetch(f,{cache}).then(r=>r.ok?r.text():Promise.reject()),fs=['./','backend.js','config.js'];
+ const old=await Promise.all(fs.map(f=>get(f,'force-cache'))),now=await Promise.all(fs.map(f=>get(f,'no-cache')));
+ if(old.some((t,i)=>t!==now[i])&&!dlg.open&&!$('lpass').value&&sessionStorage.fresh!==String(now[0].length)){sessionStorage.fresh=now[0].length;location.reload()}}catch{}})();
 }
 </script>
 </body>
