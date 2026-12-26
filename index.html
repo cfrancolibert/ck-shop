@@ -7,14 +7,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#2b0f1f">
+<meta name="theme-color" content="#f70c69">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#1c0d16);--ink:light-dark(#2b0f1f,#fcebf0);--soft:light-dark(#725a67,#c3a6b4);
---band:light-dark(#ffd5de,#48152f);--panel:light-dark(#fff3f5,#2a1421);--line:light-dark(#ecd5dc,#4d2c3e);
---hot:light-dark(#c4122f,#ff7f92);--onhot:light-dark(#fff,#2b0f1f);--field:light-dark(#fff,#1c0d16);
+--band:light-dark(#ffd6e4,#4a1030);--panel:light-dark(#fff3f5,#2a1421);--line:light-dark(#ecd5dc,#4d2c3e);
+--hot:light-dark(#cf0a55,#ff7aa8);--onhot:light-dark(#fff,#2b0f1f);--field:light-dark(#fff,#1c0d16);
 --s1:light-dark(#8f2a63,#d05c9c);--s2:light-dark(#e8751a,#e07a26);
 --head:Gabarito,"Trebuchet MS",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -23,7 +23,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd{margin:0}
 h1,h2,h3{font-family:var(--head);line-height:1.1;font-weight:600}
-h1{font-size:clamp(32px,5vw,44px)}h2{font-size:25px}h3{font-size:18px}
+h2{font-size:25px}.h{font-size:clamp(32px,5vw,44px)}h3{font-size:18px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--field);border-radius:10px;padding:8px 16px;font-weight:600}
 button:hover{border-color:var(--ink)}
@@ -33,14 +33,14 @@ button:disabled{opacity:.45;cursor:default}
 .link{border:0;background:none;padding:8px 4px;color:var(--hot);text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
 .soft{color:var(--soft)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.top{background:var(--ink);color:var(--bg)}
+.top{background:#f70c69;color:#fff}
 .top .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
-.top b{font:700 23px var(--head);margin-right:auto;white-space:nowrap}
+.top h1{margin-right:auto;line-height:0}.top img{height:84px;width:auto;display:block}
 .top nav{display:flex;gap:4px}
-.top button{border:0;background:none;color:inherit;padding-inline:14px}
-.top button[aria-current=page]{background:var(--band);color:var(--ink)}
+.top button{border:0;background:#9c0341;color:#fff;padding-inline:16px}
+.top button[aria-current=page]{background:#fff;color:#2b0f1f}
 #gate{position:fixed;inset:0;z-index:20;background:var(--band);display:grid;place-items:center;padding:20px;overflow:auto}
-#gate form{visibility:hidden;background:var(--bg);border-radius:18px;padding:28px;width:min(400px,100%);display:grid;gap:16px}#gate.ready form{visibility:visible}
+#gate form{visibility:hidden;background:var(--bg);border-radius:18px;padding:28px;width:min(400px,100%);display:grid;gap:16px}#gate.ready form{visibility:visible}.lg{background:#f70c69;margin:-28px -28px 4px;border-radius:18px 18px 0 0;display:grid;place-items:center;padding:10px}.lg img{width:220px;height:auto;display:block}
 .foota{border-top:1px solid var(--line);padding-block:16px 28px}
 .band{background:var(--band);padding-block:clamp(24px,4vw,44px)}
 #note{background:var(--panel);border-bottom:1px solid var(--line);padding-block:12px}
@@ -108,29 +108,29 @@ dialog::backdrop{background:#1c0d16b0}
 #toast button{background:none;border:0;color:inherit;text-decoration:underline;padding:8px 12px}
 @media(max-width:820px){.three{grid-template-columns:1fr;padding-block:8px}.three section,.three section:first-child{padding:22px 0;border:0;border-bottom:1px solid var(--line)}.three section:last-child{border-bottom:0}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{font-size:15px;padding-inline:2px}.cat svg{width:72px}.grid{grid-template-columns:1fr 1fr;gap:24px 12px}
-.top .wrap{flex-wrap:wrap;padding-block:8px}.top nav{order:9;flex:1 0 100%}.top nav button{flex:1}
+.top .wrap{padding-block:4px}.top img{height:68px}.top button{padding-inline:12px}.stats{grid-template-columns:1fr}
 .det{grid-template-columns:112px 1fr;gap:14px}.db{padding-inline:16px}.dh{padding-left:16px}.foot{padding-inline:16px}
 dialog{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}}
 </style>
 </head>
 <body>
-<div id="gate"><form id="login"><h1>CK Miami Shop</h1><div class="f"><label for="lmail">Correo</label><input id="lmail" type="email" autocomplete="username" required></div><div class="f"><label for="lpass">Contraseña</label><input id="lpass" type="password" autocomplete="current-password" required></div><p class="err" id="lerr" role="alert" hidden></p><button class="main" id="lgo">Entrar</button></form></div>
-<header class="top"><div class="wrap"><b>CK Miami Shop</b>
+<div id="gate"><form id="login"><h1 class="lg"><img src="logo.png" alt="CK Miami Shop" width="392" height="196"></h1><div class="f"><label for="lmail">Correo</label><input id="lmail" type="email" autocomplete="username" required></div><div class="f"><label for="lpass">Contraseña</label><input id="lpass" type="password" autocomplete="current-password" required></div><p class="err" id="lerr" role="alert" hidden></p><button class="main" id="lgo">Entrar</button></form></div>
+<header class="top"><div class="wrap"><h1><img src="logo.png" alt="CK Miami Shop" width="392" height="196"></h1>
 <nav aria-label="Pantallas"><button id="t-dash" data-a="tab" data-v="dash">Dashboard</button><button id="t-stock" data-a="tab" data-v="stock">Stock</button></nav>
 </div></header>
 <div id="note" role="status"><div class="wrap">Cargando los datos de la tienda…</div></div>
 
 <main id="dash">
 <div class="band"><div class="wrap">
-<div class="row"><h1 id="mname"></h1><div class="month push"><button data-a="mon" data-v="-1" aria-label="Mes anterior">‹</button><button data-a="mon" data-v="1" aria-label="Mes siguiente" id="mnext">›</button></div></div>
+<div class="row"><h2 class="h" id="mname"></h2><div class="month push"><button data-a="mon" data-v="-1" aria-label="Mes anterior">‹</button><button data-a="mon" data-v="1" aria-label="Mes siguiente" id="mnext">›</button></div></div>
 <div class="big" id="big"></div></div></div>
 <div class="wrap"><div class="three" id="three"></div>
-<div class="two"><section><h2>Últimos seis meses</h2><div class="key"><span><i style="background:var(--s1)"></i>Ventas</span><span><i style="background:var(--s2)"></i>Ganancias</span></div><div id="six"></div></section>
+<div class="two"><section><h2>Últimos seis meses</h2><div class="key"><span><i style="background:var(--s1)"></i>Ventas</span><span><i style="background:var(--s2)"></i>Ganancias</span></div><div id="six"></div><p id="ever" style="border-top:1px solid var(--line);padding-top:14px"></p></section>
 <section><h2>Ventas del mes</h2><div id="list" style="margin-top:14px"></div></section></div></div>
 </main>
 
 <main id="stock" hidden>
-<div class="band"><div class="wrap"><div class="row"><h1>Stock</h1><button class="main push" data-a="new">Agregar producto</button></div>
+<div class="band"><div class="wrap"><div class="row"><h2 class="h">Stock</h2><button class="main push" data-a="new">Agregar producto</button></div>
 <div class="cats" id="cats"></div></div></div>
 <div class="wrap" style="padding-bottom:64px"><div class="tools"><input id="q" type="search" placeholder="Buscar por nombre o marca" aria-label="Buscar producto"><div class="chips" id="subs"></div></div><div id="shelves"></div></div>
 </main>
@@ -147,8 +147,8 @@ dialog{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---------- categorías ---------- */
-const CATS={zh:{n:'Zapatos hombre',shoe:1},zm:{n:'Zapatos mujer',shoe:1},ca:{n:'Carteras'},bi:{n:'Billeteras'},re:{n:'Relojes'},nh:{n:'Neceser hombre'},nm:{n:'Neceser mujer'}};
-const GROUPS=[['zh','Zapatos hombre',['zh']],['zm','Zapatos mujer',['zm']],['ca','Carteras',['ca']],['bi','Billeteras',['bi']],['re','Relojes',['re']],['ot','Otros',['nh','nm']]];
+const CATS={zh:{n:'Zapatos hombre',shoe:1},zm:{n:'Zapatos mujer',shoe:1},ca:{n:'Carteras'},bi:{n:'Billeteras'},re:{n:'Relojes'},nh:{n:'Neceser hombre'},nm:{n:'Neceser mujer'},to:{n:'Tomatodos'}};
+const GROUPS=[['zh','Zapatos hombre',['zh']],['zm','Zapatos mujer',['zm']],['ca','Carteras',['ca']],['bi','Billeteras',['bi']],['re','Relojes',['re']],['ot','Otros',['nh','nm','to']]];
 const range=(a,b)=>{const r=[];for(let x=a;x<=b;x+=.5)r.push(String(x));return r};
 const SIZES={zh:range(7,13),zm:range(5,11)};
 const svg=s=>`<svg viewBox="0 0 120 90" aria-hidden="true">${s}</svg>`;
@@ -159,12 +159,13 @@ zm:svg('<path d="M16 18q10 18 28 26 20 8 34 18 10 7 30 8 4 0 4 5H84q-20 0-34-12-
 ca:svg('<path d="M38 40q0-32 22-32t22 32" fill="none" stroke="#7a3d1f" stroke-width="6"/><path d="M22 36h76l8 40q1 7-7 7H21q-8 0-7-7z" fill="#d98a4e"/><path d="M18 58h84l4 18q1 7-7 7H21q-8 0-7-7z" fill="#bd6f36"/><path d="M22 36h76l3 14q-41 18-82 0z" fill="#e9a469"/><rect x="53" y="50" width="14" height="14" rx="3" fill="#ffe2a0"/>'),
 bi:svg('<rect x="24" y="16" width="64" height="30" rx="4" fill="#e9b9c5"/><rect x="30" y="12" width="60" height="30" rx="4" fill="#fbe3c0"/><rect x="14" y="24" width="92" height="56" rx="9" fill="#5b3140"/><path d="M14 54h92v17q0 9-9 9H23q-9 0-9-9z" fill="#472433"/><path d="M20 31h80M20 73h80" stroke="#a87487" stroke-width="2" stroke-dasharray="5 4"/><path d="M106 42H86a10 10 0 000 20h20z" fill="#8a5367"/><circle cx="87" cy="52" r="4" fill="#ffe2a0"/>'),
 re:svg('<path d="M47 0h26l4 24H43zM43 66h34l-4 24H47z" fill="#a0603a"/><path d="M60 0h13l4 24H60zM60 66h17l-4 24H60z" fill="#7f4727"/><rect x="87" y="40" width="8" height="10" rx="2" fill="#b98a2e"/><circle cx="60" cy="45" r="29" fill="#e3b552"/><circle cx="60" cy="45" r="22" fill="#fffaf0"/><path d="M60 27v4M60 59v4M42 45h4M74 45h4" stroke="#2b0f1f" stroke-width="3"/><path d="M60 45V33M60 45l9 6" stroke="#2b0f1f" stroke-width="3.5" stroke-linecap="round"/>'),
-nh:bag('#6b7a8c','#4f5c6d','#f0d9a8'),nm:bag('#f29cb1','#dd7590','#fff1cf')};
+nh:bag('#6b7a8c','#4f5c6d','#f0d9a8'),nm:bag('#f29cb1','#dd7590','#fff1cf'),
+to:svg('<rect x="47" y="3" width="26" height="16" rx="4" fill="#2b4a5e"/><path d="M42 19h36q5 4 5 12v46q0 9-9 9H46q-9 0-9-9V31q0-8 5-12z" fill="#23c3d6"/><path d="M62 19h16q5 4 5 12v46q0 9-9 9H62z" fill="#149fb1"/><rect x="37" y="62" width="46" height="9" fill="#ffe14a"/><path d="M46 30v24" stroke="#b8f2f8" stroke-width="4" stroke-linecap="round"/>')};
 ART.ot=ART.nm;
 /* ---------- fechas y dinero ---------- */
 const pad=n=>String(n).padStart(2,'0'), ymd=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const D8=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
-const day=s=>D8(s).toLocaleDateString('es-PE',{day:'numeric',month:'short'});
+const day=s=>!s?'Sin fecha':D8(s).toLocaleDateString('es-PE',{day:'numeric',month:'short',...(s.slice(0,4)===ymd().slice(0,4)?{}:{year:'numeric'})});
 const addM=(m,n)=>{const d=D8(m+'-01');d.setMonth(d.getMonth()+n);return ymd(d).slice(0,7)};
 const mon=(m,o)=>D8(m+'-01').toLocaleDateString('es-PE',o);
 const num=v=>{let s=String(v??'').replace(/[^\d.,-]/g,'');if(s.includes('.')&&s.includes(','))s=s.replace(/,/g,'');else if(/,\d{3}$/.test(s))s=s.replace(/,/g,'');else s=s.replace(',','.');return s===''?NaN:Number(s)};
@@ -179,14 +180,15 @@ let db=null,assets=null,ready=false,ix={},more={};
 let ui={tab:'dash',m:ymd().slice(0,7),g:'',sub:'',size:'',q:'',dlg:null};
 let D=null; // borrador del formulario abierto
 const prod=id=>data.productos.find(p=>p.id===id);
-const szName=s=>s==='u'?'Única':s;
+const szName=s=>s==='u'?'Única':s==='?'?'Sin talla':s;
 const szSort=(a,b)=>N(a)-N(b)||String(a).localeCompare(b);
+const PR=p=>N(p.price)>0?S(p.price):'Sin precio';
 /* El stock se calcula: ingresos menos ventas. Así dos personas pueden registrar a la vez sin pisarse. */
 function index(){
- ix={};const g=id=>ix[id]??={st:{},n:0,buy:0,cost:0};
+ ix={};const g=id=>ix[id]??={st:{},n:0,buy:0,cost:0,out:0,outc:0};
  for(const e of data.ingresos){const x=g(e.pid);for(const[s,q]of Object.entries(e.items||{})){x.st[s]=(x.st[s]||0)+N(q);x.n+=N(q);if(e.kind!=='ajuste'){x.buy+=N(q);x.cost+=N(q)*N(e.cost)}}}
- for(const v of data.ventas){const x=g(v.pid);x.st[v.size]=(x.st[v.size]||0)-N(v.qty);x.n-=N(v.qty)}
- for(const x of Object.values(ix))x.avg=x.buy?r2(x.cost/x.buy):0;
+ for(const v of data.ventas){const x=g(v.pid);x.st[v.size]=(x.st[v.size]||0)-N(v.qty);x.n-=N(v.qty);x.out+=N(v.qty);x.outc+=N(v.qty)*N(v.cost)}
+ for(const x of Object.values(ix)){const left=x.buy-x.out;x.avg=left>0?Math.max(0,x.cost-x.outc)/left:x.buy?x.cost/x.buy:0}
 }
 const I=id=>ix[id]||{st:{},n:0,buy:0,cost:0,avg:0};
 const live=()=>data.productos.filter(p=>!p.archived);
@@ -206,17 +208,18 @@ function dash(){
  $('mnext').disabled=ui.m>=ymd().slice(0,7);
  const cmp=(a,b)=>b>0?`${a>=b?'Subió':'Bajó'} ${Math.abs(Math.round((a/b-1)*100))}% contra ${mon(addM(ui.m,-1),{month:'long'}).toLowerCase()}`:'';
  $('big').innerHTML=`<div>Ventas<strong class="num">${S(m.v)}</strong><p>${un(m.u)} ${m.u===1?'vendida':'vendidas'}</p><p class="small">${cmp(m.v,p.v)}</p></div><div>Ganancias<strong class="num">${S(m.g)}</strong><p>${m.v?Math.round(m.g/m.v*100)+'% de lo vendido':'Venta menos costo y gastos'}</p><p class="small">${cmp(m.g,p.g)}</p></div>`;
- let c=0,s=0,n=0;for(const q of live()){const x=I(q.id),k=Math.max(0,x.n);n+=k;c+=k*x.avg;s+=k*N(q.price)}
+ let c=0,s=0,n=0,np=0;for(const q of live()){const x=I(q.id),k=Math.max(0,x.n);n+=k;c+=k*x.avg;s+=k*N(q.price);if(k&&!(N(q.price)>0))np++}
  const oc=owed('Christian'),ok=owed('Kathy'),acc=[...data.cuenta].sort((a,b)=>N(b.at)-N(a.at))[0];
  const pr=(a,b)=>`<div class="pair"><dt>${a}</dt><dd class="num">${b}</dd></div>`;
- $('three').innerHTML=`<section><h2>CK debe</h2><p class="fig num">${S(oc+ok)}</p><dl>${pr('A Christian',S(oc))}${pr('A Kathy',S(ok))}</dl><div class="acts"><button data-a="debt" data-v="pago">Registrar pago</button><button data-a="debt" data-v="aporte">Sumar deuda</button></div>${data.deudas.length?'<button class="link small" style="align-self:start" data-a="debts">Ver movimientos</button>':''}</section>
-<section><h2>Stock</h2><p class="fig num">${un(n)}</p><dl>${pr('A precio de costo',S(c))}${pr('Si se vende todo',S(s))}${pr('Ganancia posible',S(s-c))}</dl><div class="acts"><button data-a="tab" data-v="stock">Ver stock</button></div></section>
+ $('three').innerHTML=`<section><h2>CK debe</h2><p class="fig num">${S(Math.max(0,oc)+Math.max(0,ok))}</p><dl>${[['Christian',oc],['Kathy',ok]].map(([w,v])=>pr(v<0?`${w} le debe a CK`:'A '+w,S(Math.abs(v)))).join('')}</dl><div class="acts"><button data-a="debt" data-v="pago">Registrar pago</button><button data-a="debt" data-v="aporte">Sumar deuda</button></div>${data.deudas.length?'<button class="link small" style="align-self:start" data-a="debts">Ver movimientos</button>':''}</section>
+<section><h2>Stock</h2><p class="fig num">${un(n)}</p><dl>${pr('A precio de costo',S(c))}${pr('Si se vende todo',S(s))}${np?'':pr('Ganancia posible',S(s-c))}</dl>${np?`<p class="small soft" style="margin-top:8px">${np===1?'1 producto en stock no tiene':np+' productos en stock no tienen'} precio y no ${np===1?'suma':'suman'} a la venta.</p>`:''}<div class="acts"><button data-a="tab" data-v="stock">Ver stock</button></div></section>
 <section><h2>En la cuenta hoy</h2><p class="fig num">${acc?S(acc.amount):'Sin saldo'}</p><p class="soft">${acc?'Actualizado el '+new Date(N(acc.at)).toLocaleString('es-PE',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'Escribe cuánto dinero hay en la cuenta. Este monto solo cambia cuando tú lo actualizas.'}</p><div class="acts"><button class="main" data-a="acc">Actualizar saldo</button></div></section>`;
  const ms=[5,4,3,2,1,0].map(i=>{const k=addM(ymd().slice(0,7),-i);return{k,...month(k)}}),mx=Math.max(1,...ms.map(x=>Math.max(x.v,x.g)));
  const bar=(v,col)=>`<span class="bar"><i style="width:${Math.max(0,v)/mx*62}%;background:var(${col})"></i><span class="num">${S(v)}</span></span>`;
  $('six').innerHTML=ms.map(x=>`<button class="mrow" data-a="mset" data-v="${x.k}" aria-pressed="${x.k===ui.m}"><span>${esc(mon(x.k,{month:'short'}).replace('.',''))}</span><span>${bar(x.v,'--s1')}${bar(x.g,'--s2')}</span></button>`).join('');
+ const all=month(''),nd=data.ventas.filter(v=>!v.date).length;$('ever').innerHTML=all.u?`<b>Desde el inicio:</b> ${S(all.v)} en ventas y ${S(all.g)} de ganancia.${nd?` Incluye ${nd} ventas sin fecha, que no aparecen en ningún mes.`:''}`:'';
  const l=[...m.l].sort((a,b)=>String(b.date).localeCompare(a.date)||N(b.at)-N(a.at)),lim=more.sales||30;
- $('list').innerHTML=l.length?l.slice(0,lim).map(v=>`<div class="sale">${pic(prod(v.pid)||{cat:v.cat})}<div><p><b>${esc(v.name)}</b></p><p class="small soft">${day(v.date)}${v.size!=='u'?' · Talla '+esc(v.size):''}${N(v.qty)>1?' · '+N(v.qty)+' unidades':''}${v.client?' · '+esc(v.client):''}</p></div><div style="text-align:right"><p class="num"><b>${S(N(v.price)*N(v.qty))}</b></p><p class="small soft num">Gana ${S(gain(v))}</p></div><button class="x" data-a="del" data-c="ventas" data-v="${esc(v.id)}" aria-label="Eliminar venta de ${esc(v.name)}">×</button></div>`).join('')+(l.length>lim?'<button data-a="more" data-v="sales">Mostrar más</button>':''):`<div class="empty">${ART.zm}<div><p>Todavía no hay ventas en este mes.</p><button class="link" data-a="tab" data-v="stock">Registrar una venta desde Stock</button></div></div>`;
+ $('list').innerHTML=l.length?l.slice(0,lim).map(v=>`<div class="sale">${pic(prod(v.pid)||{cat:v.cat})}<div><p><b>${esc(v.name)}</b></p><p class="small soft">${day(v.date)}${v.size!=='u'?' · '+(v.size==='?'?'Sin talla':'Talla '+esc(v.size)):''}${N(v.qty)>1?' · '+N(v.qty)+' unidades':''}${v.client?' · '+esc(v.client):''}</p></div><div style="text-align:right"><p class="num"><b>${S(N(v.price)*N(v.qty))}</b></p><p class="small soft num">Gana ${S(gain(v))}</p></div><button class="x" data-a="del" data-c="ventas" data-v="${esc(v.id)}" aria-label="Eliminar venta de ${esc(v.name)}">×</button></div>`).join('')+(l.length>lim?'<button data-a="more" data-v="sales">Mostrar más</button>':''):`<div class="empty">${ART.zm}<div><p>Todavía no hay ventas en este mes.</p><button class="link" data-a="tab" data-v="stock">Registrar una venta desde Stock</button></div></div>`;
 }
 /* ---------- stock ---------- */
 const units=cs=>live().reduce((a,p)=>a+(cs.includes(p.cat)?Math.max(0,I(p.id).n):0),0);
@@ -226,18 +229,19 @@ function stock(){
  if(g&&CATS[g[0]]?.shoe){const by={};for(const p of live())if(p.cat===g[0])for(const[s,n]of Object.entries(I(p.id).st))if(n>0)by[s]=(by[s]||0)+n;
   const ks=Object.keys(by).sort(szSort);if(ui.size&&!by[ui.size])ks.push(ui.size);
   sub=ks.length?`<button data-a="size" data-v="" aria-pressed="${!ui.size}">Todas las tallas</button>`+ks.map(s=>`<button data-a="size" data-v="${esc(s)}" aria-pressed="${ui.size===s}" aria-label="Talla ${esc(s)}, ${un(by[s]||0)}">${esc(szName(s))}<small>×${by[s]||0}</small></button>`).join(''):''}
- else if(ui.g==='ot')sub=[['','Todos'],['nh','Neceser hombre'],['nm','Neceser mujer']].map(([k,n])=>`<button data-a="sub" data-v="${k}" aria-pressed="${ui.sub===k}">${n}</button>`).join('');
+ else if(ui.g==='ot')sub=[['','Todos'],['nh','Neceser hombre'],['nm','Neceser mujer'],['to','Tomatodos']].map(([k,n])=>`<button data-a="sub" data-v="${k}" aria-pressed="${ui.sub===k}">${n}</button>`).join('');
  $('subs').innerHTML=sub;
  const cs=g?(ui.sub?[ui.sub]:g[2]):Object.keys(CATS);
  $('shelves').innerHTML=cs.map(c=>{
   let l=live().filter(p=>p.cat===c&&(!q||(p.name+' '+(p.brand||'')).toLowerCase().includes(q))&&(!ui.size||(I(p.id).st[ui.size]||0)>0));
   if(!l.length&&(q||ui.size))return'';
   l.sort((a,b)=>(I(b.id).n>0)-(I(a.id).n>0)||N(b.at)-N(a.at));
-  const lim=more[c]||(g?60:12);
-  return`<section class="shelf"><div class="row"><h2>${CATS[c].n}</h2><span class="soft">${un(l.reduce((a,p)=>a+Math.max(0,I(p.id).n),0))}</span></div>${l.length?`<div class="grid">${l.slice(0,lim).map(card).join('')}</div>${l.length>lim?`<p style="margin-top:18px"><button data-a="more" data-v="${c}">Mostrar más (${l.length-lim})</button></p>`:''}`:`<div class="empty">${ART[c]}<p>Aún no hay productos aquí.</p><button data-a="new" data-v="${c}">Agregar</button></div>`}</section>`}).join('')||'<p style="padding-block:32px">Ningún producto coincide con la búsqueda. Prueba con otro nombre o quita la talla.</p>';
+  const gone=l.filter(p=>I(p.id).n<=0).length,off=!q&&!more['x'+c];if(off)l=l.filter(p=>I(p.id).n>0);
+  const lim=more[c]||(g?60:12),btn=!q&&gone?`<p style="margin-top:18px"><button data-a="gone" data-v="${c}">${off?'Ver':'Ocultar'} ${gone} ${gone===1?'agotado':'agotados'}</button></p>`:'';
+  return`<section class="shelf"><div class="row"><h2>${CATS[c].n}</h2><span class="soft">${un(l.reduce((a,p)=>a+Math.max(0,I(p.id).n),0))}</span></div>${l.length?`<div class="grid">${l.slice(0,lim).map(card).join('')}</div>${l.length>lim?`<p style="margin-top:18px"><button data-a="more" data-v="${c}">Mostrar más (${l.length-lim})</button></p>`:''}`:`<div class="empty">${ART[c]}<p>${gone?'No queda stock aquí.':'Aún no hay productos aquí.'}</p><button data-a="new" data-v="${c}">Agregar</button></div>`}${btn}</section>`}).join('')||'<p style="padding-block:32px">Ningún producto coincide con la búsqueda. Prueba con otro nombre o quita la talla.</p>';
 }
 function card(p){const x=I(p.id),ss=Object.entries(x.st).filter(e=>e[1]&&e[0]!=='u').sort((a,b)=>szSort(a[0],b[0]));
- return`<article class="card ${x.n>0?'':'out'}"><button class="open" data-a="open" data-v="${esc(p.id)}">${pic(p,`<span class="tag">${x.n>0?x.n+' en stock':'Agotado'}</span>`)}<h3>${esc(p.name)}</h3><span class="soft small">${esc(p.brand)}</span></button><p class="num" style="font-weight:700">${S(p.price)}</p>${ss.length?`<div class="sizes" aria-label="Unidades por talla">${ss.map(([s,n])=>`<span>${esc(s)}<b>×${n}</b></span>`).join('')}</div>`:''}${x.n>0?`<button class="main" data-a="sell" data-v="${esc(p.id)}">Vender</button>`:`<button data-a="add" data-v="${esc(p.id)}">Ingresar stock</button>`}</article>`}
+ return`<article class="card ${x.n>0?'':'out'}"><button class="open" data-a="open" data-v="${esc(p.id)}">${pic(p,`<span class="tag">${x.n>0?x.n+' en stock':'Agotado'}</span>`)}<h3>${esc(p.name)}</h3><span class="soft small">${esc(p.brand)}</span></button><p class="num" style="font-weight:700">${PR(p)}</p>${ss.length?`<div class="sizes" aria-label="Unidades por talla">${ss.map(([s,n])=>`<span>${esc(szName(s))}<b>×${n}</b></span>`).join('')}</div>`:''}${x.n>0?`<button class="main" data-a="sell" data-v="${esc(p.id)}">Vender</button>`:`<button data-a="add" data-v="${esc(p.id)}">Ingresar stock</button>`}</article>`}
 /* ---------- ventana ---------- */
 const dlg=$('dlg'),toastEl=$('toast');
 const head=t=>`<div class="dh"><h2 id="dt">${esc(t)}</h2><button class="x" data-a="close" aria-label="Cerrar">×</button></div>`;
@@ -271,7 +275,7 @@ function part(){
   box.innerHTML=(shoe?'<p class="small soft" style="margin-bottom:8px">Tallas americanas (US)</p>':'')+`<div class="qs">${ks.map(s=>step(s,shoe?szName(s):s==='u'?'Unidades':s,D.items[s]||0)).join('')}</div>${shoe?`<div class="row" style="margin-top:10px"><input id="f-other" aria-label="Otra talla" placeholder="Otra talla" maxlength="8" style="width:130px"><button type="button" data-a="other">Agregar talla</button></div>`:''}`}
  const sum=$('sum');if(!sum)return;const pr=(a,b)=>`<div class="pair"><dt>${a}</dt><dd class="num">${b}</dd></div>`;let h='';
  if(D.t==='sell'){const v={price:num(D.price),qty:D.qty,cost:I(D.pid).avg,extra:N(num(D.extra))};if(v.price>=0)h=pr('Total de la venta',S(v.price*v.qty))+pr('Costo',S(v.cost*v.qty))+pr('Ganancia',S(gain(v)))}
- else if(D.t==='debt'){const a=num(D.amount);if(D.who&&a>0)h=pr('Deuda actual con '+D.who,S(owed(D.who)))+pr('Quedará en',S(owed(D.who)+(D.kind==='pago'?-a:a)))}
+ else if(D.t==='debt'){const a=num(D.amount);if(D.who&&a>0)h=[['Hoy',owed(D.who)],['Quedará',owed(D.who)+(D.kind==='pago'?-a:a)]].map(([l,v])=>pr(`${l}: ${v<0?D.who+' le debe a CK':'CK le debe a '+D.who}`,S(Math.abs(v)))).join('')}
  else if(D.t!=='edit'){const c=cost(),n=sumItems(),p=D.t==='new'?num(D.price):N(prod(D.pid)?.price);if(c>0)h=pr('Costo por unidad en soles',S(c))+(n?pr(`Total de la compra (${un(n)})`,S(c*n)):'')+(p>0?pr('Ganancia por unidad',S(p-c)):'')}
  sum.innerHTML=h;sum.hidden=!h;
 }
@@ -280,10 +284,10 @@ const sumItems=()=>Object.entries(D.items).reduce((a,[s,n])=>a+((s==='u')===!CAT
 function detail(id){
  const p=prod(id);if(!p){dlg.close();return}const x=I(id),top=dlg.scrollTop,pr=(a,b)=>`<div class="pair"><dt>${a}</dt><dd class="num">${b}</dd></div>`;
  const mv=[...data.ingresos.filter(e=>e.pid===id).map(e=>({c:'ingresos',e})),...data.ventas.filter(e=>e.pid===id).map(e=>({c:'ventas',e}))].sort((a,b)=>N(b.e.at)-N(a.e.at));
- show(head(p.name)+`<div class="db"><div class="det"><div>${pic(p)}</div><dl>${pr('Marca',esc(p.brand||'Sin marca'))}${pr('En stock',un(x.n))}${pr('Costo promedio',S(x.avg))}${pr('Precio de venta',S(p.price))}${pr('Ganancia por unidad',S(N(p.price)-x.avg))}</dl></div>
+ show(head(p.name)+`<div class="db"><div class="det"><div>${pic(p)}</div><dl>${pr('Marca',esc(p.brand||'Sin marca'))}${pr('En stock',un(x.n))}${pr('Costo promedio',S(x.avg))}${pr('Precio de venta',PR(p))}${N(p.price)>0?pr('Ganancia por unidad',S(N(p.price)-x.avg)):''}</dl></div>
 ${CATS[p.cat]?.shoe?`<div class="f"><span class="lb">Tallas</span><div class="sizes">${Object.entries(x.st).filter(e=>e[1]).sort((a,b)=>szSort(a[0],b[0])).map(([s,n])=>`<span>${esc(szName(s))}<b>×${n}</b></span>`).join('')||'<p class="soft">Sin existencias.</p>'}</div></div>`:''}
 <div class="chips"><button class="main" data-a="sell" data-v="${esc(id)}" ${x.n>0?'':'disabled'}>Vender</button><button data-a="add" data-v="${esc(id)}">Ingresar stock</button><button data-a="edit" data-v="${esc(id)}">Editar</button><button data-a="adj" data-v="${esc(id)}">Corregir cantidad</button></div>
-<div><h3 style="margin-bottom:8px">Movimientos</h3>${mv.map(({c,e})=>{const q=c==='ventas'?-N(e.qty):totQ(e),sz=c==='ventas'?(e.size==='u'?'':'Talla '+esc(e.size)):Object.entries(e.items||{}).filter(z=>z[0]!=='u').map(z=>`${esc(z[0])} ×${N(z[1])}`).join(', ');
+<div><h3 style="margin-bottom:8px">Movimientos</h3>${mv.map(({c,e})=>{const q=c==='ventas'?-N(e.qty):totQ(e),sz=c==='ventas'?(e.size==='u'?'':e.size==='?'?'Sin talla':'Talla '+esc(e.size)):Object.entries(e.items||{}).filter(z=>z[0]!=='u').map(z=>`${esc(szName(z[0]))} ×${N(z[1])}`).join(', ');
  return`<div class="mv"><div><b>${c==='ventas'?'Venta':e.kind==='ajuste'?'Corrección':'Ingreso'}</b> <span class="soft small">${day(e.date)}${sz?' · '+sz:''}${e.kind==='compra'?' · Pagó '+({Cuenta:'la cuenta de CK',Mitad:'cada uno la mitad'}[e.paid]||esc(e.paid)):''}</span></div><span class="num">${q>0?'+':''}${q}</span><button class="x" data-a="del" data-c="${c}" data-v="${esc(e.id)}" aria-label="Eliminar movimiento">×</button></div>`}).join('')||'<p class="soft">Sin movimientos.</p>'}</div>
 <button class="link" style="justify-self:start" data-a="arch" data-v="${esc(id)}">Quitar este producto del stock</button></div>`);dlg.scrollTop=top;
 }
@@ -358,11 +362,12 @@ const act={
  backup:()=>window.CK.backup().catch(e=>toast(why(e))),restore:()=>$('bfile').click(),exit:()=>window.CK.exit(),
  tab:v=>{ui.tab=v;draw();scrollTo(0,0)},mon:v=>{ui.m=addM(ui.m,+v);more.sales=0;dash()},mset:v=>{ui.m=v;more.sales=0;dash()},
  cat:v=>{ui.g=ui.g===v?'':v;ui.sub=ui.size='';stock()},sub:v=>{ui.sub=v;stock()},size:v=>{ui.size=v;stock()},
+ gone:v=>{more['x'+v]=!more['x'+v];stock()},
  more:v=>{more[v]=(more[v]||(v==='sales'?30:ui.g?60:12))+60;draw()},
  new:v=>openD({t:'new',pid:uid(),cat:v||ui.sub||(CATS[ui.g]?ui.g:ui.g==='ot'?'nh':''),photo:'',name:'',brand:'',price:'',...buyD()}),
  add:v=>openD({t:'add',pid:v,cat:prod(v).cat,...buyD()}),
- edit:v=>{const p=prod(v);openD({t:'edit',pid:v,cat:p.cat,photo:p.photo||'',name:p.name||'',brand:p.brand||'',price:String(p.price??''),items:{}})},
- sell:v=>openD({t:'sell',pid:v,size:ui.size,qty:1,price:String(prod(v).price??''),extra:'',client:'',date:ymd(),d0:ymd(),eid:uid()}),
+ edit:v=>{const p=prod(v);openD({t:'edit',pid:v,cat:p.cat,photo:p.photo||'',name:p.name||'',brand:p.brand||'',price:String(p.price||''),items:{}})},
+ sell:v=>openD({t:'sell',pid:v,size:ui.size,qty:1,price:String(prod(v).price||''),extra:'',client:'',date:ymd(),d0:ymd(),eid:uid()}),
  adj:v=>openD({t:'adj',pid:v,cat:prod(v).cat,items:Object.fromEntries(Object.entries(I(v).st).map(([s,n])=>[s,Math.max(0,n)])),eid:uid()}),
  debt:v=>openD({t:'debt',kind:v,who:'',amount:'',note:'',date:ymd(),d0:ymd(),eid:uid()}),acc:()=>openD({t:'acc',amount:'',eid:uid()}),
  open:v=>{D=null;ui.dlg={k:'p',v};detail(v)},debts:()=>{D=null;ui.dlg={k:'d'};debts()},close:()=>dlg.close(),
