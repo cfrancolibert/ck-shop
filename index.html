@@ -86,7 +86,7 @@ input:not([type=file]){width:100%;min-height:46px;border:1.5px solid var(--line)
 .out .pic>*:not(.tag){opacity:.4}.out .tag{background:var(--hot);color:var(--onhot)}
 .card h3{overflow-wrap:anywhere}
 .sizes{display:flex;flex-wrap:wrap;gap:4px}.sizes span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px}.sizes b{margin-left:4px;color:var(--hot)}
-.card>button:last-child{margin-top:auto}
+.buy{margin-top:auto;display:grid;grid-template-columns:1fr 48px;gap:8px}.buy button{padding-inline:8px}.plus{font-size:26px;line-height:1;padding:0 0 3px;border-color:var(--hot);color:var(--hot)}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.empty svg{width:76px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:94dvh;border-radius:18px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#1c0d16b0}
@@ -248,7 +248,7 @@ function stock(){
   return`<section class="shelf"><div class="row"><h2>${CATS[c].n}</h2><span class="soft">${un(l.reduce((a,p)=>a+Math.max(0,I(p.id).n),0))}</span></div>${l.length?`<div class="grid">${l.slice(0,lim).map(card).join('')}</div>${l.length>lim?`<p style="margin-top:18px"><button data-a="more" data-v="${c}">Mostrar más (${l.length-lim})</button></p>`:''}`:`<div class="empty">${ART[c]}<p>${gone?'No queda stock aquí.':'Aún no hay productos aquí.'}</p><button data-a="new" data-v="${c}">Agregar</button></div>`}${btn}</section>`}).join('')||'<p style="padding-block:32px">Ningún producto coincide con la búsqueda. Prueba con otro nombre o quita la talla.</p>';
 }
 function card(p){const x=I(p.id),ss=Object.entries(x.st).filter(e=>e[1]&&e[0]!=='u').sort((a,b)=>szSort(a[0],b[0]));
- return`<article class="card ${x.n>0?'':'out'}"><button class="open" data-a="open" data-v="${esc(p.id)}">${pic(p,`<span class="tag">${x.n>0?x.n+' en stock':'Agotado'}</span>`)}<h3>${esc(p.name)}</h3><span class="soft small">${esc(p.brand)}</span></button><p class="num" style="font-weight:700">${PR(p)}</p>${ss.length?`<div class="sizes" aria-label="Unidades por talla">${ss.map(([s,n])=>`<span>${esc(szName(s))}<b>×${n}</b></span>`).join('')}</div>`:''}${x.n>0?`<button class="main" data-a="sell" data-v="${esc(p.id)}">Vender</button>`:`<button data-a="add" data-v="${esc(p.id)}">Ingresar stock</button>`}</article>`}
+ return`<article class="card ${x.n>0?'':'out'}"><button class="open" data-a="open" data-v="${esc(p.id)}">${pic(p,`<span class="tag">${x.n>0?x.n+' en stock':'Agotado'}</span>`)}<h3>${esc(p.name)}</h3><span class="soft small">${esc(p.brand)}</span></button><p class="num" style="font-weight:700">${PR(p)}</p>${ss.length?`<div class="sizes" aria-label="Unidades por talla">${ss.map(([s,n])=>`<span>${esc(szName(s))}<b>×${n}</b></span>`).join('')}</div>`:''}<div class="buy"><button class="main" data-a="sell" data-v="${esc(p.id)}" ${x.n>0?'':'disabled'}>Vender</button><button class="plus" data-a="quick" data-v="${esc(p.id)}" aria-label="Ingresar más de ${esc(p.name)}">+</button></div></article>`}
 /* ---------- ventana ---------- */
 const dlg=$('dlg'),toastEl=$('toast');
 const head=t=>`<div class="dh"><h2 id="dt">${esc(t)}</h2><button class="x" data-a="close" aria-label="Cerrar">×</button></div>`;
@@ -263,6 +263,7 @@ function form(){
   const buy=k==='edit'?'':`<div class="f"><span class="lb">Cantidad que ingresa</span><div id="qty"></div></div>`+seg('cur','¿En qué moneda lo compraste?',[['USD','Dólares'],['PEN','Soles']])+`<div class="g2">${inp('unit','Costo por unidad',{n:1})}${inp('ship','Envío e impuestos por unidad',{n:1,p:'0'})}</div><div id="ratebox" ${D.cur==='PEN'?'hidden':''}>${inp('rate','Tipo de cambio (soles por dólar)',{n:1,h:'Se recuerda el último que usaste.'})}</div>`;
   const price=k==='add'?'':inp('price','Precio de venta en soles',{n:1});
   const paid=k==='edit'?'':seg('paid','¿Quién puso el dinero?',[['Cuenta','Cuenta de CK'],['Christian','Christian'],['Kathy','Kathy'],['Mitad','Mitad y mitad']])+inp('date','Fecha de compra',{t:'date'});
+  if(D.quick)return show(head('Ingreso rápido')+`<form novalidate><div class="db"><div class="det" style="align-items:center">${pic(p)}<div><h3>${esc(p?.name)}</h3><p class="soft">${esc(p?.brand)}</p><p>${un(I(D.pid).n)} en stock</p></div></div><div class="f"><span class="lb">Cantidad que ingresa</span><div id="qty"></div></div>${seg('paid','¿Quién puso el dinero?',[['Christian','Christian'],['Kathy','Kathy'],['Mitad','Mitad y mitad'],['Cuenta','Cuenta de CK']])}${buy.slice(buy.indexOf('</div></div>')+12)}<dl class="sum" id="sum" hidden></dl></div>${foot('Guardar ingreso')}</form>`),part();
   show(head(k==='new'?'Agregar producto':k==='edit'?'Editar producto':'Ingresar stock: '+(p?.name||''))+`<form novalidate><div class="db">${about}${buy}${price}${paid}<dl class="sum" id="sum" hidden></dl></div>${foot(k==='edit'?'Guardar cambios':'Guardar ingreso')}</form>`);
  }else if(k==='sell'){
   const st=Object.entries(I(D.pid).st).filter(e=>e[1]>0).sort((a,b)=>szSort(a[0],b[0]));
@@ -275,15 +276,16 @@ function form(){
 }
 /* partes que cambian mientras se llena el formulario; los campos no se vuelven a dibujar */
 function part(){
+ if($('err'))$('err').hidden=true;
  const step=(s,l,n)=>`<div class="q ${n?'on':''}"><span style="text-align:left">${esc(l)}</span><button type="button" data-a="q" data-v="${esc(s)}" data-n="-1" aria-label="Quitar una de ${esc(l)}">−</button><span class="num">${n}</span><button type="button" data-a="q" data-v="${esc(s)}" data-n="1" aria-label="Sumar una de ${esc(l)}">+</button></div>`;
  const box=$('qty');
  if(box&&D.t==='sell')box.innerHTML=`<div class="qs">${step('*','Unidades',D.qty)}</div>`;
- else if(box){const shoe=CATS[D.cat]?.shoe,ks=shoe?[...new Set([...SIZES[D.cat],...Object.keys(D.items).filter(s=>s!=='u'||D.t==='adj')])].sort(szSort):[...new Set(['u',...(D.t==='adj'?Object.keys(D.items):[])])];
-  box.innerHTML=(shoe?'<p class="small soft" style="margin-bottom:8px">Tallas americanas (US)</p>':'')+`<div class="qs">${ks.map(s=>step(s,shoe?szName(s):s==='u'?'Unidades':s,D.items[s]||0)).join('')}</div>${shoe?`<div class="row" style="margin-top:10px"><input id="f-other" aria-label="Otra talla" placeholder="Otra talla" maxlength="8" style="width:130px"><button type="button" data-a="other">Agregar talla</button></div>`:''}`}
+ else if(box){const shoe=CATS[D.cat]?.shoe,known=D.quick&&!D.all?Object.keys(I(D.pid).st).filter(s=>s!=='?'&&s!=='u'):[],ks=shoe?[...new Set([...(known.length?known:SIZES[D.cat]),...Object.keys(D.items).filter(s=>s!=='u'||D.t==='adj')])].sort(szSort):[...new Set(['u',...(D.t==='adj'?Object.keys(D.items):[])])];
+  box.innerHTML=(shoe?'<p class="small soft" style="margin-bottom:8px">Tallas americanas (US)</p>':'')+`<div class="qs">${ks.map(s=>step(s,shoe?szName(s):s==='u'?'Unidades':s,D.items[s]||0)).join('')}</div>${shoe&&known.length?'<button type="button" class="link" data-a="allsizes">Otras tallas</button>':shoe?`<div class="row" style="margin-top:10px"><input id="f-other" aria-label="Otra talla" placeholder="Otra talla" maxlength="8" style="width:130px"><button type="button" data-a="other">Agregar talla</button></div>`:''}`}
  const sum=$('sum');if(!sum)return;const pr=(a,b)=>`<div class="pair"><dt>${a}</dt><dd class="num">${b}</dd></div>`;let h='';
  if(D.t==='sell'){const v={price:num(D.price),qty:D.qty,cost:I(D.pid).avg,extra:N(num(D.extra))};if(v.price>=0)h=pr('Total de la venta',S(v.price*v.qty))+pr('Costo',S(v.cost*v.qty))+pr('Ganancia',S(gain(v)))}
  else if(D.t==='debt'){const a=num(D.amount);if(D.who&&a>0){const o=Math.max(0,owed(D.who)),pay=D.kind==='pago'?Math.min(o,a):0,ex=D.kind==='retiro'?a:D.kind==='pago'?r2(a-pay):0;h=pr(`CK le debe a ${D.who} hoy`,S(o))+(D.kind==='retiro'?'':pr('Quedará en',S(D.kind==='pago'?o-pay:o+a)))+(ex>0?pr('Se anota como ganancia retirada',S(ex)):'')}}
- else if(D.t!=='edit'){const c=cost(),n=sumItems(),p=D.t==='new'?num(D.price):N(prod(D.pid)?.price);if(c>0)h=pr('Costo por unidad en soles',S(c))+(n?pr(`Total de la compra (${un(n)})`,S(c*n)):'')+(p>0?pr('Ganancia por unidad',S(p-c)):'')}
+ else if(D.t!=='edit'){const c=cost(),n=sumItems(),p=D.t==='new'?num(D.price):N(prod(D.pid)?.price);if(c>0)h=pr('Costo por unidad en soles',S(c))+(n?pr(`Total de la compra (${un(n)})`,S(c*n)):'')+(p>0?pr('Ganancia por unidad',S(p-c)):'')+(D.quick&&n&&D.paid?D.paid==='Cuenta'?pr('Deuda','No cambia'):['Christian','Kathy'].filter(w=>D.paid===w||D.paid==='Mitad').map(w=>pr(`CK le deberá a ${w}`,S(Math.max(0,owed(w)+c*n/(D.paid==='Mitad'?2:1))))).join(''):'')}
  sum.innerHTML=h;sum.hidden=!h;
 }
 const cost=()=>{const u=num(D.unit);if(!(u>=0))return NaN;return r2((u+N(num(D.ship)))*(D.cur==='USD'?num(D.rate):1))};
@@ -320,12 +322,13 @@ async function save(){
  const P=()=>({name:D.name.trim(),brand:D.brand.trim(),cat:D.cat,photo:D.photo||'',price:r2(num(D.price))});
  if(t==='new'||t==='add'){
   if(!sumItems())return bad('Indica cuántas unidades ingresan.');
+  if(!D.paid)return bad('Elige quién puso el dinero.');
   if(!(num(D.unit)>=0))return bad('Escribe el costo por unidad.','unit');
   if(D.cur==='USD'&&!(num(D.rate)>0))return bad('Escribe el tipo de cambio.','rate');
   const shoe=!!CATS[D.cat].shoe,items=Object.fromEntries(Object.entries(D.items).filter(([s,n])=>n>0&&(s!=='u')===shoe));
   const e={pid:D.pid,kind:'compra',items,cost:cost(),raw:{cur:D.cur,unit:num(D.unit),ship:N(num(D.ship)),rate:D.cur==='USD'?num(D.rate):0},paid:D.paid,date:dt(),at};
   const pid=D.pid,eid=D.eid,o=t==='new'?{...P(),at}:null;
-  job=async()=>{if(o)await put('productos',pid,o);await put('ingresos',eid,e)};msg=o?'Producto agregado':'Stock ingresado'}
+  job=async()=>{if(o)await put('productos',pid,o);await put('ingresos',eid,e)};msg=o?'Producto agregado':D.paid==='Cuenta'?'Stock ingresado':'Stock ingresado y deuda sumada';if(!o)undo=()=>db.doc('ingresos/'+eid).delete()}
  else if(t==='edit'){const pid=D.pid,o=P(),old=prod(pid)?.photo;job=async()=>{await db.doc('productos/'+pid).update(o);if(old&&old!==o.photo)assets?.delete(old).catch(()=>{})};msg='Cambios guardados'}
  else if(t==='sell'){const p=prod(D.pid),x=I(D.pid);
   if(!D.size)return bad('Elige la talla.');
@@ -375,6 +378,10 @@ const act={
  gone:v=>{more['x'+v]=!more['x'+v];stock()},
  more:v=>{more[v]=(more[v]||(v==='sales'?30:ui.g?60:12))+60;draw()},
  new:v=>openD({t:'new',pid:uid(),cat:v||ui.sub||(CATS[ui.g]?ui.g:ui.g==='ot'?'nh':''),photo:'',name:'',brand:'',price:'',...buyD()}),
+ /* Ingreso rápido: repite el último costo. La deuda sale del propio ingreso, por eso no se guarda otro movimiento. */
+ quick:v=>{const l=data.ingresos.filter(e=>e.pid===v&&e.kind!=='ajuste').sort((a,b)=>N(b.at)-N(a.at))[0],w=l?.raw,ks=Object.keys(I(v).st).filter(s=>s!=='?'),c=prod(v).cat,only=CATS[c].shoe?(ks.length===1&&ks[0]!=='u'?ks[0]:''):'u';
+  openD({t:'add',quick:1,pid:v,cat:c,...buyD(),paid:'',items:only?{[only]:1}:{},...(w?{cur:w.cur,unit:String(w.unit??''),ship:w.ship?String(w.ship):'',rate:String(lastRate()||w.rate||'')}:{})})},
+ allsizes:()=>{D.all=1;part()},
  add:v=>openD({t:'add',pid:v,cat:prod(v).cat,...buyD()}),
  edit:v=>{const p=prod(v);openD({t:'edit',pid:v,cat:p.cat,photo:p.photo||'',name:p.name||'',brand:p.brand||'',price:String(p.price||''),items:{}})},
  sell:v=>openD({t:'sell',pid:v,size:ui.size,qty:1,price:String(prod(v).price||''),extra:'',client:'',date:ymd(),d0:ymd(),eid:uid()}),
